@@ -1,0 +1,2 @@
+# Re-apply the conservative power limit when the NVIDIA driver binds to the eGPU.
+SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", DRIVER=="nvidia", RUN+="/usr/local/bin/nvidia-egpu-power-init.sh"

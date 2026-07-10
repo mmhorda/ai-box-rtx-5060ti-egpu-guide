@@ -1,0 +1,14 @@
+[Unit]
+Description=Apply conservative NVIDIA eGPU PCIe and power settings after driver load
+Wants=nvidia-persistenced.service
+After=multi-user.target nvidia-persistenced.service nvidia-cdi-refresh.service docker.service
+ConditionPathExists=/usr/local/sbin/nvidia-egpu-preinit.sh
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/nvidia-egpu-preinit.sh
+ExecStartPost=/usr/local/bin/nvidia-egpu-power-init.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
